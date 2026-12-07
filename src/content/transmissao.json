@@ -1,6 +1,6 @@
 {
   "principal": {
-    "aoVivo": false,
+    "aoVivo": true,
     "data": "2026-12-06",
     "video": {
       "plataforma": "facebook",
