@@ -3,7 +3,8 @@
     "aoVivo": true,
     "data": "2026-12-06",
     "video": {
-      "plataforma": "facebook"
+      "plataforma": "facebook",
+      "endereco": "https://www.facebook.com/share/v/1CqaHQLaVy/"
     }
   }
 }
