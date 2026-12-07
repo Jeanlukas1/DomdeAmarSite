@@ -22,6 +22,9 @@ const video = z.strictObject({ plataforma: z.enum(['facebook', 'youtube']), ende
 export const esquemaApiV1 = {
   igreja: z.strictObject({
     nome: texto,
+    bio: textoOuNull,
+    slogan: textoOuNull,
+    fundacao: data.nullable(),
     endereco: z.strictObject({
       rua: texto,
       bairro: texto,
@@ -110,6 +113,10 @@ export type ApiV1 = { [C in keyof typeof esquemaApiV1]: z.infer<(typeof esquemaA
 export interface FontesApiV1 {
   igreja: {
     nome: string;
+    bio?: string;
+    slogan?: string;
+    /** AAAA-MM-DD */
+    fundacao?: string;
     endereco: {
       rua: string;
       bairro: string;
@@ -190,10 +197,21 @@ function ouNull(valor: string | null | undefined): string | null {
   return valor ? valor : null;
 }
 
-function igreja({ nome, endereco, contato, redes }: FontesApiV1['igreja']): ApiV1['igreja'] {
+function igreja({
+  nome,
+  bio,
+  slogan,
+  fundacao,
+  endereco,
+  contato,
+  redes,
+}: FontesApiV1['igreja']): ApiV1['igreja'] {
   const { rua, bairro, cidade, uf, cep, referencia } = endereco;
   return {
     nome,
+    bio: ouNull(bio?.trim()),
+    slogan: ouNull(slogan?.trim()),
+    fundacao: ouNull(fundacao?.trim()),
     endereco: { rua, bairro, cidade, uf, cep, referencia: ouNull(referencia) },
     whatsapp: contato.mock ? null : ouNull(contato.whatsapp.replace(/\D/g, '')),
     redes: { facebook: ouNull(redes.facebook), youtube: ouNull(redes.youtube) },

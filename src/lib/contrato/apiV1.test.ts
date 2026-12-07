@@ -8,6 +8,9 @@ function fontes(): FontesApiV1 {
   return {
     igreja: {
       nome: 'Igreja de Teste',
+      bio: 'Uma igreja de teste.',
+      slogan: 'Lema de teste',
+      fundacao: '2018-07-25',
       endereco: {
         rua: 'Rua 1, Lote 2',
         bairro: 'Centro',
@@ -140,9 +143,12 @@ function publicar(f: FontesApiV1) {
 }
 
 describe('igreja', () => {
-  it('publica nome, endereço, WhatsApp em dígitos e só Facebook e YouTube', () => {
+  it('publica nome, apresentação, fundação, endereço, WhatsApp em dígitos e só Facebook e YouTube', () => {
     expect(publicar(fontes()).igreja).toEqual({
       nome: 'Igreja de Teste',
+      bio: 'Uma igreja de teste.',
+      slogan: 'Lema de teste',
+      fundacao: '2018-07-25',
       endereco: {
         rua: 'Rua 1, Lote 2',
         bairro: 'Centro',
@@ -171,6 +177,17 @@ describe('igreja: dados ausentes e provisórios', () => {
     const { igreja } = publicar(f);
     expect(igreja.endereco.referencia).toBeNull();
     expect(igreja.whatsapp).toBeNull();
+  });
+
+  it('publica bio, lema e fundação vazios ou ausentes como null', () => {
+    const f = fontes();
+    f.igreja.bio = '';
+    f.igreja.slogan = '  ';
+    delete f.igreja.fundacao;
+    const { igreja } = publicar(f);
+    expect(igreja.bio).toBeNull();
+    expect(igreja.slogan).toBeNull();
+    expect(igreja.fundacao).toBeNull();
   });
 });
 
