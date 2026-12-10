@@ -1,7 +1,7 @@
 {
   "principal": {
-    "aoVivo": false,
-    "data": "2026-12-06",
+    "aoVivo": true,
+    "data": "2026-12-09",
     "video": {
       "plataforma": "facebook",
       "endereco": "https://www.facebook.com/share/v/1CqaHQLaVy/"
